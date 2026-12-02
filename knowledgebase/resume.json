@@ -1,90 +1,210 @@
 {
-  "professional_summary": "Joseph Rodriguez is a Senior BI Engineer in Manila with 7+ years across business intelligence, data analysis, RPA, and full-stack development. He specializes in Tableau and Power BI migrations, dashboard optimization, SQL, PowerApps, automation, and translating complex data into actionable insights.",
+  "name": "Joseph Ignacio Rodriguez",
+  "title": "Senior BI Engineer \u00b7 Full Stack \u00b7 RPA",
+  "contact": {
+    "location": "Metro Manila, Philippines",
+    "phone": "09273809535",
+    "email": "josrp172@gmail.com",
+    "linkedin": "linkedin.com/in/josephignacio-rodriguez-50379b134"
+  },
+  "professional_summary": "BI engineer with 8 years across analytics, automation, and full stack development. I turn sprawling data estates into dashboards leaders actually use \u2014 migrating legacy reports to Tableau and Power BI, automating manual processes with RPA, and shipping PowerApps solutions that feel effortless.",
+  "stats": [
+    {
+      "value": "8+",
+      "label": "years experience"
+    },
+    {
+      "value": "6",
+      "label": "companies, intern to senior"
+    },
+    {
+      "value": "4",
+      "label": "national contest podiums"
+    },
+    {
+      "value": "MS",
+      "label": "Computer Science, Ateneo"
+    }
+  ],
   "skills": {
-    "expert": ["Tableau", "data visualization"],
-    "advanced": ["Power BI", "SQL", "reporting and BI"],
-    "intermediate": ["RPA", "full-stack web development"],
-    "additional": ["PowerApps", "Python", "UiPath", "Java Spring Boot", "REST APIs", "Golang", "C++", "Django", "Flask", "Oracle", "Deneb Vega-Lite", "Azure DevOps"]
+    "BI & analytics": [
+      "Power BI",
+      "Tableau",
+      "PowerApps",
+      "ETL",
+      "Data modeling"
+    ],
+    "Engineering": [
+      "Python",
+      "Java / Spring",
+      "SQL",
+      "ReactJS",
+      "Golang",
+      "C#"
+    ],
+    "Automation": [
+      "UiPath",
+      "RPA workflows",
+      "Batch scripting"
+    ]
   },
   "experience": [
     {
       "company": "TeamHealth",
       "role": "Senior BI Engineer",
-      "dates": "January 2024-present",
-      "work": "Migrates and optimizes Tableau and Power BI reports; develops interactive dashboards and PowerApps solutions; leads legacy-system modernization and mentors junior analysts.",
-      "tools": ["Tableau", "Power BI", "SQL", "PowerApps"]
+      "dates": "Jan 2024 \u2013 Present",
+      "work": "Own enterprise BI delivery end to end \u2014 data modeling, dashboard development, and reporting automation for healthcare operations at scale.",
+      "tools": [
+        "Power BI",
+        "Tableau",
+        "SQL",
+        "ETL",
+        "Data modeling"
+      ]
     },
     {
       "company": "NCS Group",
       "role": "Consultant Team Lead",
-      "dates": "May 2023-January 2024",
-      "work": "Led and mentored BI analysts, migrated home-grown reports to enterprise workflows, collaborated with data engineering, optimized data processes, and established reporting practices.",
-      "tools": ["Tableau", "Power BI", "PowerApps", "SQL"]
+      "dates": "May 2023 \u2013 Jan 2024",
+      "work": "Led and mentored a team of BI analysts; migrated home-grown reports into enterprise-grade Tableau and Power BI workflows. Optimized database queries, ETL processes, and reporting tools for system-wide efficiency gains.",
+      "tools": [
+        "Tableau",
+        "Power BI",
+        "PowerApps",
+        "ETL",
+        "Team leadership"
+      ]
     },
     {
-      "company": "NCS Group",
-      "role": "Application Consultant - BI",
-      "dates": "December 2021-April 2023",
-      "work": "Delivered Tableau and Power BI solutions through requirements analysis and dashboard development.",
-      "tools": ["Tableau", "Power BI", "PowerApps", "SQL"]
+      "company": "NCS Group \u00b7 Singapore",
+      "role": "Application Consultant \u2013 BI",
+      "dates": "Dec 2021 \u2013 Apr 2023",
+      "work": "Delivered BI consulting across the full data lifecycle, from source systems through modeling to stakeholder-ready visualizations.",
+      "tools": [
+        "Tableau",
+        "Power BI",
+        "Data engineering",
+        "Stakeholder reporting"
+      ]
     },
     {
       "company": "Unilab, Inc.",
       "role": "Business Intelligence Developer",
-      "dates": "May 2020-December 2021",
-      "work": "Designed and implemented Tableau dashboards, automated SQL view creation, and supported daily BI work.",
-      "tools": ["Tableau", "SQL", "Python"]
+      "dates": "May 2020 \u2013 Dec 2021",
+      "work": "Designed and maintained Tableau dashboards on Server, with SQL views in MS SQL Server as data sources and Python automation for prep and deployment.",
+      "tools": [
+        "Tableau Server",
+        "MS SQL Server",
+        "Python",
+        "Dashboard automation"
+      ]
     },
     {
       "company": "Ubiquity",
       "role": "Full Stack Developer",
-      "dates": "February 2020-May 2020",
-      "work": "Designed REST API architecture with Java Spring Boot, built internal applications with Golang and C++, and developed an MVC web application.",
-      "tools": ["Java Spring Boot", "REST APIs", "Golang", "C++", "Python", "Django", "Flask"]
+      "dates": "Feb 2020 \u2013 May 2020",
+      "work": "Built RESTful APIs and an MVC web app with Spring Boot and ReactJS; engineered internal tools in Golang and C++.",
+      "tools": [
+        "Java Spring Boot",
+        "ReactJS",
+        "Golang",
+        "C++",
+        "REST APIs"
+      ]
     },
     {
       "company": "Globe Telecom",
       "role": "Software Engineer",
-      "dates": "September 2018-February 2020",
-      "work": "Created interactive dashboards and RPA solutions that streamlined telecom operations.",
-      "tools": ["Tableau", "UiPath", "Python", "SQL"]
+      "dates": "Sep 2018 \u2013 Feb 2020",
+      "work": "Built telecom KPI dashboards and a fleet of RPA workflows \u2014 file transfer, report distribution, email, browser, and terminal automation. Maintained big data processing and modeling scripts across Oracle and PostgreSQL.",
+      "tools": [
+        "Python",
+        "UiPath",
+        "C#",
+        "Java",
+        "Oracle",
+        "PostgreSQL",
+        "Tableau Prep"
+      ]
     },
     {
       "company": "Jump Digital Asia",
       "role": "Software Engineer Intern",
-      "dates": "October 2017-April 2018",
-      "work": "Built symmetric-encryption software for securely sharing multiple file types and created Oracle and Python data-processing scripts.",
-      "tools": ["symmetric encryption", "Oracle", "Python"]
+      "dates": "Oct 2017 \u2013 Apr 2018",
+      "work": "Built a symmetric-encryption file-sharing tool and data processing scripts in Python and Oracle.",
+      "tools": [
+        "Python",
+        "Oracle",
+        "Encryption"
+      ]
     }
   ],
-  "education": {
-    "school": "Technological Institute of the Philippines",
-    "degree": "Bachelor's degree in Computer Science",
-    "dates": "2014-2018"
-  },
+  "education": [
+    {
+      "degree": "MS Computer Science",
+      "school": "Ateneo de Manila University",
+      "dates": "2025"
+    },
+    {
+      "degree": "BS Computer Science",
+      "school": "Technological Institute of the Philippines",
+      "dates": "2014 \u2013 2018 \u00b7 Honours with Distinction"
+    }
+  ],
   "honors": [
-    "Honours with Distinction",
-    "1st place in the Philippine National Programming Challenge",
-    "1st and 2nd place in T.I.P. programming competitions",
-    "2nd place in the Philippine National Programming Challenge",
-    "International Collegiate Programming Contest participant",
-    "Philippine Programming Rating 1, where 1 is highest"
+    {
+      "title": "1st Place",
+      "detail": "Philippine National Programming Challenge 2017"
+    },
+    {
+      "title": "2nd Place",
+      "detail": "Philippine National Programming Challenge 2016"
+    },
+    {
+      "title": "1st & 2nd Place",
+      "detail": "T.I.P. Programming Competitions 2017 \u2013 2018"
+    },
+    {
+      "title": "Participant",
+      "detail": "ACM ICPC \u2014 International Collegiate Programming Contest 2016 / 2017"
+    }
   ],
   "projects": [
     {
       "name": "SephAnimeList",
       "description": "A Power BI anime dashboard using MyAnimeList API data, ratings, recommendations, trends, and custom Deneb visuals.",
-      "tools": ["Power BI", "Deneb Vega-Lite", "MyAnimeList API"]
+      "tools": [
+        "Power BI",
+        "Deneb Vega-Lite",
+        "MyAnimeList API"
+      ]
     },
     {
       "name": "PH Flood Control Corruption Watch",
-      "description": "A Power BI project combining Deneb, AI, and live news.",
-      "tools": ["Power BI", "Deneb", "AI", "news data"]
+      "description": "An investigative Power BI dashboard connecting public flood-control spending, Deneb visuals, AI-assisted context, and current news.",
+      "tools": [
+        "Power BI",
+        "Deneb",
+        "AI",
+        "news data"
+      ]
     },
     {
       "name": "Forrest Gump: A Data Story",
       "description": "A narrative Tableau story about running distance, box office performance, and life events.",
-      "tools": ["Tableau"]
+      "tools": [
+        "Tableau"
+      ]
+    },
+    {
+      "name": "Deneb Custom Visual Lab",
+      "description": "An interactive browser-based lab for exploring, importing, and exporting reusable Deneb, Vega-Lite, and Vega visual patterns.",
+      "tools": [
+        "Deneb",
+        "Vega-Lite",
+        "Vega",
+        "JavaScript"
+      ]
     }
   ]
 }

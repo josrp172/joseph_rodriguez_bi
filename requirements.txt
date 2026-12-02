@@ -13,4 +13,5 @@ Flask-SocketIO~=5.5.1
 eventlet
 firebase-admin
 lucide
+reportlab~=4.2.5
 

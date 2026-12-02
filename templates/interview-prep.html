@@ -9,6 +9,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
   <link rel="stylesheet" href="/static/css/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/gsap.min.js"></script>
@@ -249,6 +250,16 @@
     .ip-topbar .btn { padding: 11px 14px; }
     .fm-slide { padding: 30px 24px; }
     .fm-ghostnum { font-size: 4.5rem; }
+  }
+  @media (max-width: 560px) {
+    /* Reveal gets its own full-width row first; nav + grade buttons group on the row below */
+    .fm-foot { gap: 8px; }
+    #fm-reveal { order: -1; flex: 1 1 100%; }
+    .fm-nav { width: 40px; height: 40px; font-size: .85rem; }
+    .fm-grade-again, .fm-grade-got { padding: 8px 14px; font-size: .78rem; }
+    .ip-topbar-inner { gap: 10px; }
+    .ip-streak-pill { padding: 8px 12px; }
+    .ip-home .back { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
@@ -708,8 +719,7 @@
             <div class="ip-setting-row" style="flex-direction: column; align-items: stretch; gap: 4px; width: 100%; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 10px;">
               <label for="ip-opt-engine" style="font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; text-align: left;">Transcription Engine</label>
               <select id="ip-opt-engine" style="width: 100%; border: 1px solid var(--border-strong); background: var(--surface-2); border-radius: var(--radius-sm); padding: 8px 10px; font-family: var(--font-body); font-size: 0.8rem; color: var(--text); outline: none; cursor: pointer;">
-                <option value="modulate-stream" selected>Modulate.ai Streaming (Near Real-time)</option>
-                <option value="browser-speech">Browser Web Speech (Native Real-time)</option>
+                <option value="browser-speech" selected>Browser Web Speech (Native Real-time)</option>
                 <option value="modulate-batch">Modulate.ai Batch (Send on stop)</option>
               </select>
             </div>
@@ -1315,9 +1325,6 @@
   let mediaRecorder = null;
   let audioChunks = [];
 
-  // Modulate WebSocket variable
-  let ws = null;
-
   // Diagnostics Terminal Logger
   function logDiag(msg) {
     const log = $('#ip-diag-log');
@@ -1406,53 +1413,6 @@
     }
   }
 
-  let scriptProcessor = null;
-
-  function startRawPCMStreaming(stream) {
-    try {
-      logDiag('Setting up ScriptProcessorNode for 16kHz mono PCM streaming...');
-      
-      // 2048 buffer size, 1 input channel, 1 output channel.
-      // At 16000Hz, a buffer of 2048 gives low-latency processing every ~128ms.
-      scriptProcessor = audioCtx.createScriptProcessor(2048, 1, 1);
-      
-      source.connect(scriptProcessor);
-      scriptProcessor.connect(audioCtx.destination);
-
-      scriptProcessor.onaudioprocess = (event) => {
-        if (ws && ws.readyState === WebSocket.OPEN) {
-          const inputData = event.inputBuffer.getChannelData(0);
-          
-          // Convert Float32Array [-1.0, 1.0] to 16-bit signed PCM (s16le)
-          const pcmData = new Int16Array(inputData.length);
-          for (let i = 0; i < inputData.length; i++) {
-            const s = Math.max(-1, Math.min(1, inputData[i]));
-            pcmData[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
-          }
-          
-          // Send raw PCM bytes directly over the WebSocket
-          ws.send(pcmData.buffer);
-        }
-      };
-      logDiag('ScriptProcessorNode active. Streaming raw 16kHz PCM...');
-    } catch (e) {
-      console.error('Error starting PCM streaming:', e);
-      logDiag(`PCM streaming error: ${e.message}`);
-    }
-  }
-
-  function stopRawPCMStreaming() {
-    if (scriptProcessor) {
-      try {
-        scriptProcessor.disconnect();
-        scriptProcessor = null;
-        logDiag('ScriptProcessorNode disconnected.');
-      } catch (e) {
-        logDiag(`ScriptProcessor disconnect error: ${e.message}`);
-      }
-    }
-  }
-
   function stopRecordingBackup() {
     if (mediaRecorder && mediaRecorder.state !== 'inactive') {
       try {
@@ -1462,67 +1422,6 @@
         logDiag(`MediaRecorder stop exception: ${e.message}`);
       }
     }
-  }
-
-  function connectWebSocket(stream) {
-    logDiag('Connecting to Modulate.ai Streaming STT WebSocket...');
-    const apiKey = '5842dbea-9ee6-4be8-9f03-b4351e686267';
-    
-    // Connect using optimal raw 16 kHz mono PCM configuration (bypasses server decoder)
-    const wsUrl = `wss://platform.modulate.ai/api/velma-2-stt-streaming-english-v2?api_key=${apiKey}&audio_format=s16le&sample_rate=16000&num_channels=1`;
-    logDiag(`WebSocket URL initialized: ${wsUrl}`);
-
-    ws = new WebSocket(wsUrl);
-
-    ws.onopen = () => {
-      logDiag('Modulate WebSocket connection opened successfully.');
-      updateStatus('<span style="color:#06b6d4"><i class="fas fa-circle-notch fa-spin"></i> Live Streaming via Modulate.ai...</span>');
-      
-      // Start streaming raw PCM bytes
-      startRawPCMStreaming(stream);
-    };
-
-    ws.onmessage = (event) => {
-      try {
-        const data = JSON.parse(event.data);
-        logDiag(`WS response payload: ${event.data}`);
-        
-        if (data.type === 'partial_utterance' && data.partial_utterance) {
-          // Replace rolling/interim displayed text (not a delta)
-          const interimText = data.partial_utterance.text || "";
-          logDiag(`  - Partial: "${interimText}"`);
-          renderTranscriptText(accumulatedTranscript, interimText);
-        } else if (data.type === 'utterance' && data.utterance) {
-          // Lock in the finalized utterance sentence, append, and clear interim
-          const finalizedText = data.utterance.text || "";
-          logDiag(`  - Utterance Finalized: "${finalizedText}"`);
-          accumulatedTranscript += finalizedText + " ";
-          renderTranscriptText(accumulatedTranscript, "");
-        } else if (data.type === 'done') {
-          logDiag(`  - Stream done event received (processed duration: ${data.duration_ms}ms)`);
-        }
-      } catch (e) {
-        console.error('WS JSON parse error:', e);
-      }
-    };
-
-    ws.onerror = (err) => {
-      logDiag(`Modulate WebSocket encountered an error.`);
-      console.error(err);
-    };
-
-    ws.onclose = (event) => {
-      logDiag(`Modulate WebSocket closed (code: ${event.code}, reason: ${event.reason || 'none'}).`);
-      // Auto-reconnect if listener is active
-      if (isListening && $('#ip-opt-engine').value === 'modulate-stream') {
-        logDiag('Auto-reconnecting Modulate WebSocket in 1s...');
-        setTimeout(() => {
-          if (isListening && $('#ip-opt-engine').value === 'modulate-stream') {
-            connectWebSocket(stream);
-          }
-        }, 1000);
-      }
-    };
   }
 
   async function runCloudTranscription(audioBlob) {
@@ -1565,7 +1464,7 @@
     }
   }
 
-  async function startVisualizer(deviceId, isStreaming = false) {
+  async function startVisualizer(deviceId) {
     if ($('#ip-opt-disable-vis').checked) {
       logDiag('Sound bar visualizer completely disabled by user setting to release microphone locks.');
       try {
@@ -1575,21 +1474,12 @@
         logDiag('Capturing getUserMedia for recording stream...');
         mediaStream = await navigator.mediaDevices.getUserMedia(constraints);
         logDiag('Recording stream captured.');
-        
-        if (isStreaming) {
-          connectWebSocket(mediaStream);
-        } else {
-          startRecordingBackup(mediaStream);
-        }
+        startRecordingBackup(mediaStream);
       } catch (err) {
         logDiag(`Resilient fallback to default mic stream...`);
         try {
           mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          if (isStreaming) {
-            connectWebSocket(mediaStream);
-          } else {
-            startRecordingBackup(mediaStream);
-          }
+          startRecordingBackup(mediaStream);
         } catch (e) {
           logDiag(`Failed to capture fallback stream: ${e.message}`);
         }
@@ -1638,11 +1528,7 @@
       gainNode.connect(audioCtx.destination);
       logDiag('Audio graph connected successfully (analyser -> muted gain -> destination).');
 
-      if (isStreaming) {
-        connectWebSocket(mediaStream);
-      } else {
-        startRecordingBackup(mediaStream);
-      }
+      startRecordingBackup(mediaStream);
       drawVisualizer();
     } catch (e) {
       console.error('Error starting audio visualizer context:', e);
@@ -1859,8 +1745,8 @@
     if (engine === 'browser-speech') {
       if (!recognition) initSpeechRecognition();
       if (!recognition) return;
-      
-      startVisualizer(deviceId, false);
+
+      startVisualizer(deviceId);
       try {
         recognition.continuous = $('#ip-opt-continuous').checked;
         recognition.interimResults = $('#ip-opt-interim').checked;
@@ -1871,13 +1757,8 @@
         console.error('Recognition start error:', e);
         logDiag(`Recognition start exception: ${e.message}`);
       }
-    } else if (engine === 'modulate-stream') {
-      startVisualizer(deviceId, true);
-      $('#ip-rec-btn').classList.add('recording');
-      updateStatus('<span style="color:#06b6d4"><i class="fas fa-circle-notch fa-spin"></i> Streaming via Modulate.ai...</span>');
-      startTimer();
     } else if (engine === 'modulate-batch') {
-      startVisualizer(deviceId, false);
+      startVisualizer(deviceId);
       $('#ip-rec-btn').classList.add('recording');
       updateStatus('<span style="color:var(--brand)"><i class="fas fa-circle-notch fa-spin"></i> Recording backup (Modulate.ai batch)...</span>');
       startTimer();
@@ -1896,20 +1777,9 @@
       }
     }
 
-    if (ws) {
-      try {
-        ws.close();
-        ws = null;
-        logDiag('Modulate WebSocket connection closed.');
-      } catch (e) {
-        logDiag(`WebSocket close exception: ${e.message}`);
-      }
-    }
-
     $('#ip-rec-btn').classList.remove('recording');
     stopTimer();
     stopRecordingBackup();
-    stopRawPCMStreaming();
     stopVisualizer();
     updateStatus('Recording paused. Click microphone to resume.');
     saveToHistory();
@@ -2028,18 +1898,10 @@
   }
 
   function updateEngineUI() {
-    const engine = $('#ip-opt-engine').value;
     const langSelect = $('#ip-opt-lang');
     if (!langSelect) return;
-    
-    if (engine === 'modulate-stream') {
-      langSelect.disabled = true;
-      langSelect.style.opacity = '0.5';
-      logDiag('Language selection disabled (Modulate.ai Streaming is English-only).');
-    } else {
-      langSelect.disabled = false;
-      langSelect.style.opacity = '1';
-    }
+    langSelect.disabled = false;
+    langSelect.style.opacity = '1';
   }
 
   function switchTab(tabId) {

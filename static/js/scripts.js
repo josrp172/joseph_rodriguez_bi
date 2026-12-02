@@ -1,63 +1,12 @@
 document.addEventListener("DOMContentLoaded", () => {
-  function updateLinkedInStatus() {
-    // Get current time in UTC and convert to PHT (UTC+8)
-    const now = new Date();
-    const utcHour = now.getUTCHours();
-    const phtHour = (utcHour + 8) % 24;
-
-    // Select the status elements
-    const statusIndicator = document.querySelector('.linkedin-status .status-indicator');
-    const statusText = document.querySelector('.linkedin-status .status-text');
-
-    // Check: if current hour is between 8pm (20) and midnight OR midnight to 6am (<6)
-    if (phtHour >= 20 || phtHour < 6) {
-      // Set status to online
-      statusIndicator.classList.remove('offline');
-      statusIndicator.classList.add('online');
-      statusText.textContent = 'Online Linkedin';
-    } else {
-      // Set status to offline
-      statusIndicator.classList.remove('online');
-      statusIndicator.classList.add('offline');
-      statusText.textContent = 'Offline Linkedin';
-    }
-  }
-
-  // Run status update on page load and every minute in case the page remains open
-  updateLinkedInStatus();
-  setInterval(updateLinkedInStatus, 60000);
-
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const canAnimate = Boolean(window.gsap) && !reducedMotion;
 
   /* ------------------------------ */
   /* 7. Experience Item Animations  */
   /* ------------------------------ */
-  // Existing hover animations for experience items
-  document.querySelectorAll('.experience-item').forEach(item => {
-    item.addEventListener('mouseenter', () => {
-      gsap.to(item, {
-        x: 5,
-        duration: 0.1,
-        yoyo: true,
-        repeat: 1,
-        ease: "power1.inOut"
-      });
-    });
-  });
-
-  // Existing title color change on hover
-  document.querySelectorAll('.experience-item').forEach(item => {
-    const title = item.querySelector('h3');
-    item.addEventListener('mouseenter', () => {
-      gsap.to(title, { color: '#1b4dd1', duration: 0.3 });
-    });
-    item.addEventListener('mouseleave', () => {
-      gsap.to(title, { color: '#0f1b33', duration: 0.3 });
-    });
-  });
-
-
-
-gsap.timeline({
+if (canAnimate && window.ScrollTrigger && document.querySelector('.experience-list')) gsap.timeline({
   scrollTrigger: {
     trigger: ".experience-list",  // or .experience-section if that's a wrapper
     start: "top 100%",              // Trigger when the top of the container touches the top of the viewport
@@ -76,67 +25,11 @@ gsap.timeline({
   { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)", stagger: 0.2 }
 );
 
- document.querySelectorAll('.nav-right a').forEach(link => {
-  link.addEventListener('mousemove', (e) => {
-    console.log('mousemove fired on', link);
-    const rect = link.getBoundingClientRect();
-    const dx = e.clientX - (rect.left + rect.width / 2);
-    const dy = e.clientY - (rect.top + rect.height / 2);
-    console.log(`Magnetic effect: dx=${dx}, dy=${dy}`);
-
-    gsap.to(link, {
-      x: dx * 0.3,
-      y: dy * 0.3,
-      ease: "power2.out",
-      duration: 0.2
-    });
-  });
-
-  link.addEventListener('mouseleave', () => {
-    console.log('mouseleave fired on', link);
-    gsap.to(link, {
-      x: 0,
-      y: 0,
-      ease: "power2.out",
-      duration: 0.2
-    });
-  });
-});
+ const navLinks = document.querySelectorAll('.nav-right a');
 
  const chatButton = document.querySelector(".chat-button");
 
-  gsap.registerPlugin(Draggable);
-  Draggable.create(chatButton, {
-    type: "x,y",
-    bounds: document.body,
-    inertia: false, // Follow the mouse exactly
-    onDragEnd: function() {
-      // Animate back to transform (0, 0)
-      gsap.to(this.target, {
-        x: 0,
-        y: 0,
-        duration: 0.5,
-        ease: "power2.out"
-      });
-    }
-  });
-
-
-// Make sure the "typed-about" element is empty before starting
-// Ensure the container is empty
-document.getElementById('typed-about').innerHTML = "";
-
-new Typed('#typed-about', {
-  strings: [
-    "Experienced IT professional specializing in <span class='highlight'>Business Intelligence</span>, <span class='highlight'>Data Analysis</span>, <span class='highlight'>RPA</span>, and <span class='highlight'>Full Stack Development</span>. Skilled in migrating and optimizing reports using Tableau and Power BI, creating intricate dashboards tailored to specific requirements. Proficient in crafting interactive PowerApps solutions for user-friendly interfaces and seamless experiences. Collaborative and results‑oriented, I translate complex data sets into actionable insights for key stakeholders."
-  ],
-  typeSpeed: 0.5,
-  startDelay: 100,
-  showCursor: true,
-  cursorChar: '|',
-  loop: false,
-  contentType: 'html'
-});
+  // The launcher remains a stable click target; motion is handled by its own micro-interactions.
 
 
 const filterButtons = document.querySelectorAll('#project-filters .filter-btn');
@@ -145,11 +38,14 @@ const projectCards = document.querySelectorAll('.projects-grid .project-card');
 filterButtons.forEach(button => {
   button.addEventListener('click', () => {
     // Remove active class from all buttons and add to the clicked one
-    filterButtons.forEach(btn => btn.classList.remove('active'));
+  filterButtons.forEach(btn => btn.classList.remove('active'));
+    filterButtons.forEach(btn => btn.setAttribute('aria-pressed', 'false'));
     button.classList.add('active');
+    button.setAttribute('aria-pressed', 'true');
 
     const filterValue = button.getAttribute('data-filter').toLowerCase();
 
+    let visibleCount = 0;
     projectCards.forEach(card => {
       // If a previous animation timeout exists, clear it
       if (card.animationTimeout) {
@@ -163,6 +59,7 @@ filterButtons.forEach(button => {
       const cardCategory = card.getAttribute('data-category').toLowerCase();
 
       if (filterValue === 'all' || cardCategory === filterValue) {
+        visibleCount += 1;
         // Show the card (reset inline display) and add fade-in
         card.style.display = '';
         card.classList.add('fade-in');
@@ -170,7 +67,7 @@ filterButtons.forEach(button => {
         card.animationTimeout = setTimeout(() => {
           card.classList.remove('fade-in');
           card.animationTimeout = null;
-        }, 500);
+        }, reducedMotion ? 0 : 360);
       } else {
         // Add fade-out animation to hide the card
         card.classList.add('fade-out');
@@ -178,16 +75,31 @@ filterButtons.forEach(button => {
           card.style.display = 'none';
           card.classList.remove('fade-out');
           card.animationTimeout = null;
-        }, 500);
+        }, reducedMotion ? 0 : 220);
       }
     });
+    const resultLabel = document.getElementById('project-results');
+    if (resultLabel) resultLabel.textContent = `${visibleCount} project${visibleCount === 1 ? '' : 's'}`;
   });
 });
+
+  const contactForm = document.getElementById('contact-form');
+  contactForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!contactForm.reportValidity()) return;
+
+    const formData = new FormData(contactForm);
+    const name = String(formData.get('name') || '').trim();
+    const email = String(formData.get('email') || '').trim();
+    const message = String(formData.get('message') || '').trim();
+    const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+    window.location.href = `mailto:josrp172@gmail.com?subject=${subject}&body=${body}`;
+  });
 
   /* ------------------------------ */
   /* 2. Navigation Smooth Scroll    */
   /* ------------------------------ */
- const navLinks = document.querySelectorAll('.nav-right a');
 navLinks.forEach(link => {
   link.addEventListener('click', (e) => {
     const targetId = link.getAttribute('href');
@@ -195,7 +107,7 @@ navLinks.forEach(link => {
       e.preventDefault();
       const targetSection = document.querySelector(targetId);
       if (targetSection) {
-        targetSection.scrollIntoView({ behavior: 'smooth' });
+        targetSection.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
       }
     }
     // If it's not a hash link (i.e., it's a normal URL like /news), let the browser do a full navigation.
@@ -209,7 +121,8 @@ navLinks.forEach(link => {
   const fullName = "Joseph Rodriguez";
   const shortName = "JR";
   let typingTimeout;
-  navText.parentElement.addEventListener('mouseenter', () => {
+  navText?.parentElement?.addEventListener('mouseenter', () => {
+    if (!finePointer || reducedMotion) return;
     clearTimeout(typingTimeout);
     navText.textContent = "";
     let i = 0;
@@ -222,7 +135,7 @@ navLinks.forEach(link => {
     }
     type();
   });
-  navText.parentElement.addEventListener('mouseleave', () => {
+  navText?.parentElement?.addEventListener('mouseleave', () => {
     clearTimeout(typingTimeout);
     navText.textContent = shortName;
   });
@@ -240,15 +153,7 @@ navLinks.forEach(link => {
     const lbl = donut.querySelector('span'); if (lbl) lbl.textContent = percent + '%';
   });
 
-  /* ------------------------------ */
-  /* 5. Initialize AOS             */
-  /* ------------------------------ */
-  if (window.AOS) {
-    AOS.init({
-      duration: 800,
-      once: true
-    });
-  }
+  // AOS is initialized once, with full config, in the inline script at the bottom of index.html.
 
 // Animate the 1-5 rating indicators for Technical Skills sequentially
 document.querySelectorAll('.progress-rating').forEach(rating => {
@@ -258,7 +163,7 @@ document.querySelectorAll('.progress-rating').forEach(rating => {
     if (index < level) {
       setTimeout(() => {
         segment.classList.add('filled');
-      }, index * 300); // 300ms delay between each segment fill
+      }, reducedMotion ? 0 : index * 180);
     }
   });
 });
@@ -281,53 +186,44 @@ document.querySelectorAll('.progress-rating').forEach(rating => {
 });
 
   /* ------------------------------ */
-  /* 7. Experience Item Animations  */
-  /* ------------------------------ */
-  // Shake effect on hover (using GSAP)
-
-  /* ------------------------------ */
-  /* 8. Timeline Company Logos Hover */
-  /* ------------------------------ */
-  document.querySelectorAll('.timeline-company img').forEach(logo => {
-    logo.addEventListener('mouseenter', () => {
-      gsap.to(logo, { duration: 0.3, boxShadow: '0 0 15px 5px rgba(0,123,255,0.7)' });
-    });
-    logo.addEventListener('mouseleave', () => {
-      gsap.to(logo, { duration: 0.3, boxShadow: 'none' });
-    });
-  });
-
-  /* ------------------------------ */
-  /* 9. Highlight Text Effect       */
-  /* ------------------------------ */
-  document.querySelectorAll('.highlight').forEach(el => {
-    const text = el.textContent;
-    el.innerHTML = '';
-    for (let i = 0; i < text.length; i++) {
-      const char = text[i];
-      if (char === ' ') {
-        el.appendChild(document.createTextNode(' '));
-      } else {
-        const span = document.createElement('span');
-        span.textContent = char;
-        span.style.animationDelay = `${i * 0.1}s`;
-        el.appendChild(span);
-      }
-    }
-  });
-
-  /* ------------------------------ */
   /* 10. Attach Project Modal Events */
   /* ------------------------------ */
   document.querySelectorAll('.project-card').forEach(card => {
     card.addEventListener('click', () => {
       openProjectModal(card);
     });
+    card.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openProjectModal(card);
+      }
+    });
   });
   window.addEventListener('click', (event) => {
     const modal = document.getElementById('project-modal');
     if (event.target === modal) {
       closeProjectModal();
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    const modal = document.getElementById('project-modal');
+    if (event.key === 'Escape' && modal?.style.display === 'block') {
+      closeProjectModal();
+      return;
+    }
+    if (event.key === 'Tab' && modal?.style.display === 'block') {
+      const focusable = [...modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+        .filter((el) => !el.hasAttribute('hidden'));
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
   });
 
@@ -351,48 +247,6 @@ document.querySelectorAll('.progress-rating').forEach(rating => {
     prompt.addEventListener('click', () => selectChatPrompt(prompt));
   });
   updateChatComposer();
-
- /* ---------- Magical Wand Swirl Effect (No Images) ---------- */
-  const banner = document.getElementById('banner');
-
-  banner.addEventListener('mousemove', (e) => {
-    // Get banner bounding box and mouse coords relative to banner
-    const rect = banner.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    // Create a swirl spark
-    const spark = document.createElement('div');
-    spark.classList.add('laser-spark');
-    spark.style.left = `${x}px`;
-    spark.style.top = `${y}px`;
-
-    banner.appendChild(spark);
-
-    // Animate the spark using GSAP
-    // - Start from a random rotation and scale(0)
-    // - Expand to scale ~1.5, fade out, rotate more for a swirl
-    gsap.fromTo(spark,
-      {
-        scale: 0,
-        rotation: Math.random() * 360
-      },
-      {
-        duration: 0.6,
-        scale: 1.5,
-        opacity: 0,
-        rotation: `+=${180 + Math.random() * 180}`,
-        ease: "power2.out",
-        onComplete: () => spark.remove()
-      }
-    );
-
-
-  });
-
-
-
-
 
 });
 
@@ -772,25 +626,56 @@ function toggleExtra(button) {
   const experienceDetails = button.closest('.experience-details');
   const extraContent = experienceDetails.querySelector('.experience-extra');
   if (!extraContent) return;
-  const currentDisplay = window.getComputedStyle(extraContent).display;
-  if (currentDisplay === 'none') {
-    extraContent.style.display = 'block';
-    button.textContent = 'see less...';
-  } else {
-    extraContent.style.display = 'none';
-    button.textContent = 'see more...';
+  const isOpen = button.getAttribute('aria-expanded') === 'true';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  button.setAttribute('aria-expanded', String(!isOpen));
+  button.textContent = isOpen ? 'see more...' : 'see less...';
+
+  if (reduced) {
+    extraContent.style.display = isOpen ? 'none' : 'block';
+    return;
   }
+
+  extraContent.classList.add('is-animating');
+  if (!isOpen) {
+    extraContent.style.display = 'block';
+    extraContent.style.height = '0px';
+    extraContent.style.opacity = '0';
+    requestAnimationFrame(() => {
+      extraContent.style.height = `${extraContent.scrollHeight}px`;
+      extraContent.style.opacity = '1';
+    });
+  } else {
+    extraContent.style.height = `${extraContent.scrollHeight}px`;
+    extraContent.style.opacity = '1';
+    requestAnimationFrame(() => {
+      extraContent.style.height = '0px';
+      extraContent.style.opacity = '0';
+    });
+  }
+
+  let settled = false;
+  const finish = (event) => {
+    if (event && event.propertyName !== 'height') return;
+    if (settled) return;
+    settled = true;
+    extraContent.removeEventListener('transitionend', finish);
+    extraContent.classList.remove('is-animating');
+    if (isOpen) extraContent.style.display = 'none';
+    extraContent.style.removeProperty('height');
+    extraContent.style.removeProperty('opacity');
+  };
+  extraContent.addEventListener('transitionend', finish);
+  setTimeout(() => finish(), 480);
 }
 
 /* ======================================== */
 /*         Project Modal Functions          */
 /* ======================================== */
-function openProjectModal(card) {
-  gsap.fromTo("#project-modal .modal-content",
-    { opacity: 0, y: -50 },
-    { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }
-  );
+let projectModalTrigger = null;
 
+function openProjectModal(card) {
+  projectModalTrigger = card;
   const title = card.getAttribute('data-title') || "Project Title";
   // Get the full HTML content from data-description without additional replacements
   const description = card.getAttribute('data-description') || "Full project details here.";
@@ -800,13 +685,45 @@ function openProjectModal(card) {
   document.getElementById('modal-title').innerHTML = title;
   document.getElementById('modal-description').innerHTML = description;
   document.getElementById('modal-image').src = imageSrc;
-  document.getElementById('project-modal').style.display = "block";
+  const modal = document.getElementById('project-modal');
+  const content = modal.querySelector('.modal-content');
+  modal.style.display = "block";
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.gsap && !reducedMotion) {
+    gsap.killTweensOf([modal, content]);
+    gsap.fromTo(modal, { opacity: 0 }, { opacity: 1, duration: .24, ease: 'power1.out' });
+    gsap.fromTo(content,
+      { opacity: 0, y: 34, scale: .965, rotateX: -4 },
+      { opacity: 1, y: 0, scale: 1, rotateX: 0, duration: .52, ease: 'power3.out', delay: .04 }
+    );
+  }
+  modal.querySelector('.modal-close')?.focus();
 
 
 }
 
 function closeProjectModal() {
-  document.getElementById('project-modal').style.display = "none";
+  const modal = document.getElementById('project-modal');
+  const content = modal.querySelector('.modal-content');
+  const finish = () => {
+    modal.style.display = "none";
+    modal.setAttribute('aria-hidden', 'true');
+    modal.style.removeProperty('opacity');
+    content.style.removeProperty('opacity');
+    content.style.removeProperty('transform');
+    document.body.classList.remove('modal-open');
+    projectModalTrigger?.focus();
+  };
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.gsap && !reducedMotion) {
+    gsap.killTweensOf([modal, content]);
+    gsap.to(content, { opacity: 0, y: 20, scale: .975, duration: .22, ease: 'power2.in' });
+    gsap.to(modal, { opacity: 0, duration: .26, ease: 'power1.in', onComplete: finish });
+  } else {
+    finish();
+  }
 }
 
 ///
@@ -844,16 +761,6 @@ function closeProjectModal() {
     const sec = document.querySelector(selector);
     if (sec) observer.observe(sec);
   });
-
-  // Keyframe animation for particle fading
-const style = document.createElement("style");
-style.innerHTML = `
-  @keyframes particle-fade {
-    0% { transform: scale(1); opacity: 1; }
-    100% { transform: scale(1.5); opacity: 0; }
-  }
-`;
-document.head.appendChild(style);
 
 
 

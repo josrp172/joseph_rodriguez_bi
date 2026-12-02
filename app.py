@@ -6,7 +6,7 @@ eventlet.monkey_patch()
 import os
 import time
 
-from flask import Flask, request, jsonify, render_template, send_from_directory
+from flask import Flask, request, jsonify, render_template, send_from_directory, Response
 from google import genai
 import json
 from flask_socketio import SocketIO, emit
@@ -53,6 +53,9 @@ socketio = SocketIO(app, async_mode='eventlet')
 # Initialize the GenAI client (API key should be kept secret)
 client = genai.Client(api_key="AIzaSyCmVExBw1v18vCNcdYzIwTrX00O5_9J3SE")
 
+# TODO: swap for the real production domain once this is deployed.
+SITE_URL = "https://josephrodriguez-bi.example.com"
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 persona_knowledge = PersonaKnowledge(
     os.path.join(BASE_DIR, 'knowledgebase', 'knowledge.json'),
@@ -60,7 +63,30 @@ persona_knowledge = PersonaKnowledge(
 )
 persona = DeepSeekPersona(persona_knowledge)
 
+from scripts.generate_resume_pdf import build_pdf as build_resume_pdf, DATA_PATH as RESUME_JSON_PATH, OUT_PATH as RESUME_PDF_PATH
 
+def ensure_resume_pdf_fresh():
+    """Regenerate the resume PDF whenever knowledgebase/resume.json is newer
+    than the last build, so the download always reflects the current data."""
+    try:
+        stale = not os.path.exists(RESUME_PDF_PATH) or (
+            os.path.getmtime(RESUME_JSON_PATH) > os.path.getmtime(RESUME_PDF_PATH)
+        )
+        if stale:
+            build_resume_pdf()
+    except Exception as exc:
+        app.logger.warning(f"Could not regenerate resume PDF: {exc}")
+
+ensure_resume_pdf_fresh()
+
+
+@app.route('/resume.pdf')
+def resume_pdf():
+    ensure_resume_pdf_fresh()
+    return send_from_directory(
+        os.path.dirname(RESUME_PDF_PATH), os.path.basename(RESUME_PDF_PATH),
+        as_attachment=True, download_name='Joseph-Rodriguez-Resume.pdf'
+    )
 
 @app.route('/')
 def home():
@@ -77,6 +103,18 @@ def news():
 @app.route('/interview-prep')
 def interview_prep():
     return render_template('interview-prep.html')
+
+@app.route('/robots.txt')
+def robots_txt():
+    body = f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n"
+    return Response(body, mimetype='text/plain')
+
+@app.route('/sitemap.xml')
+def sitemap_xml():
+    pages = ['/', '/projects-bi', '/deneb-lab', '/news']
+    urls = "".join(f"<url><loc>{SITE_URL}{p}</loc></url>" for p in pages)
+    body = f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>'
+    return Response(body, mimetype='application/xml')
 
 @app.route('/api/transcribe', methods=['POST'])
 def api_transcribe():

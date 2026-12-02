@@ -8,19 +8,44 @@
   <meta property="og:title" content="Joseph Rodriguez — Senior BI Engineer">
   <meta property="og:description" content="I turn raw data into decisions people trust — dashboards, automation, and full-stack tools.">
   <meta property="og:image" content="/static/images/profile.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Joseph Rodriguez — Senior BI Engineer">
+  <meta name="twitter:description" content="I turn raw data into decisions people trust — dashboards, automation, and full-stack tools.">
+  <meta name="twitter:image" content="/static/images/profile.png">
   <link rel="icon" type="image/png" href="/static/images/logo/logo_98_65.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Joseph Rodriguez",
+    "jobTitle": "Senior BI Engineer",
+    "address": { "@type": "PostalAddress", "addressLocality": "Manila", "addressCountry": "PH" },
+    "sameAs": ["https://www.linkedin.com/in/joseph-ignacio-rodriguez-50379b134/"],
+    "knowsAbout": ["Tableau", "Power BI", "SQL", "RPA", "Microsoft Fabric", "Deneb", "Full Stack Development"],
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Technological Institute of the Philippines" }
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
   <link rel="stylesheet" href="/static/css/style.css">
   <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/ScrollTrigger.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/TextPlugin.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/Draggable.min.js"></script>
+  <!-- Deferred: these only run at the bottom of body (scripts.js + the inline
+       script), so deferring them lets the browser parse/render the page
+       instead of blocking on each library download in document order. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/TextPlugin.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/Draggable.min.js" defer></script>
 </head>
 <body>
 
@@ -40,6 +65,9 @@
     </div>
   </div>
 
+  <!-- Page-exit veil: brief cinematic transition before leaving to another page -->
+  <div id="page-exit" aria-hidden="true"><span class="page-exit-mark">JR</span></div>
+
   <!-- Cursor aura (decorative, desktop only) -->
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"><span class="cursor-label"></span></div>
@@ -56,27 +84,35 @@
   </nav>
 
   <!-- ===== NAVIGATION BAR ===== -->
-  <nav>
+  <nav class="site-nav">
     <div class="nav-container">
       <div class="nav-left">
         <h3 class="nav-title">
           <span class="nav-text">JR</span>
           <span class="linkedin-status">
             <span class="status-indicator online"></span>
-            <span class="status-text">Online Linkedin</span>
+            <span class="status-text">Open to connect</span>
           </span>
         </h3>
       </div>
       <div style="display:flex; align-items:center;">
-        <div class="nav-right">
+        <div class="nav-right" id="nav-right">
           <a href="#banner">Home</a>
           <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
           <a href="#contact">Contact</a>
-          <a href="/games">Games</a>
+          <a href="/resume.pdf" class="nav-resume" download><i class="fas fa-file-download" aria-hidden="true"></i> Resume</a>
         </div>
         <button class="nav-cmdk" id="nav-cmdk" aria-label="Open command palette" title="Command palette">
           <i class="fas fa-search" aria-hidden="true"></i> Quick nav <kbd>Ctrl K</kbd>
+        </button>
+        <button class="nav-motion" id="motion-toggle" type="button" aria-pressed="false" title="Switch between full and calm motion">
+          <i class="fas fa-wave-square" aria-hidden="true"></i>
+          <span>Motion: Full</span>
+        </button>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-right">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+          <i class="fas fa-times" aria-hidden="true"></i>
         </button>
       </div>
     </div>
@@ -99,32 +135,40 @@
         <div class="hero-role" data-hero="1">— a <span class="typed-container" id="typed-roles"></span></div>
 
         <p class="hero-tag" data-hero="1">
-          I turn raw data into <span class="serif-accent">decisions people trust</span> —
-          through dashboards, automation, and full-stack tools that move business forward.
+          I design enterprise BI systems that turn complex data into
+          <span class="serif-accent">decisions people trust</span> — from data models and dashboards
+          to automation and stakeholder-ready experiences.
         </p>
+
+        <div class="hero-specialties" data-hero="1" aria-label="Core areas of expertise">
+          <span>Enterprise BI</span>
+          <span>Analytics engineering</span>
+          <span>Reporting automation</span>
+        </div>
 
         <div class="hero-cta" data-hero="1">
           <a href="#projects" class="btn btn-primary"><i class="fas fa-layer-group"></i> View My Work</a>
+          <a href="/resume.pdf" class="btn btn-ink" download><i class="fas fa-download"></i> Download Resume</a>
           <a href="#contact" class="btn btn-ghost"><i class="fas fa-paper-plane"></i> Get in Touch</a>
           <span class="hero-kbd-hint">or press <kbd>Ctrl</kbd><kbd>K</kbd> to explore</span>
         </div>
 
         <div class="hero-stats" data-hero="1">
           <div class="stat-card">
-            <div class="stat-num grad-text" data-count="7" data-suffix="+">0</div>
+            <div class="stat-num grad-text" data-count="8" data-suffix="+">0</div>
             <div class="stat-label">Years Experience</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-num grad-text" data-count="7">0</div>
-            <div class="stat-label">Roles Held</div>
           </div>
           <div class="stat-card">
             <div class="stat-num grad-text" data-count="5">0</div>
             <div class="stat-label">Core Tools</div>
           </div>
           <div class="stat-card">
-            <div class="stat-num grad-text" data-count="6">0</div>
-            <div class="stat-label">Awards Won</div>
+            <div class="stat-num grad-text" data-count="7">0</div>
+            <div class="stat-label">Roles Held</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num grad-text" data-count="4">0</div>
+            <div class="stat-label">National Podiums</div>
           </div>
         </div>
       </div>
@@ -282,14 +326,62 @@
     </div>
   </section>
 
+  <!-- ===== EMPLOYER SNAPSHOT (01 · Why me) ===== -->
+  <section class="site-section employer-snapshot" aria-labelledby="employer-snapshot-title">
+    <div class="sec-head" data-aos="fade-up">
+      <div class="sec-ghost" aria-hidden="true">01</div>
+      <span class="sec-kicker"><span class="num">01</span> Why me</span>
+      <h2 id="employer-snapshot-title">Senior-level BI thinking, <span class="serif-accent">end to end.</span></h2>
+      <p class="sec-sub">I bridge the gap between messy source data, reliable reporting, and the people who need to act on it.</p>
+    </div>
+
+    <div class="snapshot-grid">
+      <article class="snapshot-card" data-aos="fade-up">
+        <span class="snapshot-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></span>
+        <span class="snapshot-number">01</span>
+        <h3>Executive-ready BI</h3>
+        <p>Own the path from data modeling to clear Tableau and Power BI experiences leaders can use with confidence.</p>
+        <span class="snapshot-proof">Power BI · Tableau · SQL</span>
+      </article>
+      <article class="snapshot-card" data-aos="fade-up" data-aos-delay="60">
+        <span class="snapshot-icon"><i class="fas fa-exchange-alt" aria-hidden="true"></i></span>
+        <span class="snapshot-number">02</span>
+        <h3>Reporting modernization</h3>
+        <p>Turn home-grown and legacy reporting into maintainable enterprise workflows with stronger data foundations.</p>
+        <span class="snapshot-proof">Migration · ETL · Data modeling</span>
+      </article>
+      <article class="snapshot-card" data-aos="fade-up" data-aos-delay="120">
+        <span class="snapshot-icon"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+        <span class="snapshot-number">03</span>
+        <h3>Automation mindset</h3>
+        <p>Remove repetitive work through Python, UiPath, and purpose-built tools that connect reporting to operations.</p>
+        <span class="snapshot-proof">Python · UiPath · Power Apps</span>
+      </article>
+      <article class="snapshot-card" data-aos="fade-up" data-aos-delay="180">
+        <span class="snapshot-icon"><i class="fas fa-users" aria-hidden="true"></i></span>
+        <span class="snapshot-number">04</span>
+        <h3>Technical leadership</h3>
+        <p>Lead BI delivery, mentor analysts, and translate stakeholder needs into practical technical decisions.</p>
+        <span class="snapshot-proof">Team lead · Consulting · Delivery</span>
+      </article>
+    </div>
+
+    <div class="snapshot-credentials" data-aos="fade-up" aria-label="Career highlights">
+      <span><i class="fas fa-briefcase" aria-hidden="true"></i><b>Current</b> Senior BI Engineer at TeamHealth</span>
+      <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i><b>Based in</b> Metro Manila, Philippines</span>
+      <span><i class="fas fa-trophy" aria-hidden="true"></i><b>Distinction</b> National programming champion</span>
+      <a href="/resume.pdf" download><i class="fas fa-arrow-down" aria-hidden="true"></i> Review full résumé</a>
+    </div>
+  </section>
+
   <!-- ===== ABOUT + SKILLS + EXPERIENCE ===== -->
   <div id="experience">
 
     <!-- 01 · About (bento) -->
     <section class="site-section" id="about">
       <div class="sec-head" data-aos="fade-up">
-        <div class="sec-ghost" aria-hidden="true">01</div>
-        <span class="sec-kicker"><span class="num">01</span> About</span>
+        <div class="sec-ghost" aria-hidden="true">02</div>
+        <span class="sec-kicker"><span class="num">02</span> About</span>
         <h2>The human behind the <span class="serif-accent">dashboards</span></h2>
       </div>
 
@@ -297,29 +389,23 @@
         <div class="bento-card b-intro" data-aos="fade-up">
           <h3><i class="fas fa-signature"></i> My story, in short</h3>
           <p class="profile-summary" id="typed-about">
-            Experienced IT professional specializing in
-            <span class="highlight">Business Intelligence</span>,
-            <span class="highlight">Data Analysis</span>,
-            <span class="highlight">RPA</span>, and
-            <span class="highlight">Full Stack Development</span>.
-            Skilled in migrating and optimizing reports using Tableau and Power BI,
-            creating intricate dashboards tailored to specific requirements.
-            Proficient in crafting interactive PowerApps solutions for user-friendly interfaces
-            and seamless experiences. Collaborative and results‑oriented,
-            I translate complex data sets into actionable insights for key stakeholders.
+            I am a Senior BI Engineer with <span class="highlight">8+ years</span> across analytics,
+            automation, consulting, and full-stack development. My work spans the complete BI lifecycle:
+            shaping data, modernizing reports, designing decision-ready dashboards, and automating the
+            work around them. I care equally about technical reliability and whether the final experience
+            is genuinely useful to the people making decisions.
           </p>
           <div class="intro-foot">
             <div class="social-icons">
               <a href="https://www.linkedin.com/in/joseph-ignacio-rodriguez-50379b134/" target="_blank" class="social-icon linkedin" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-              <a href="https://facebook.com/your_facebook" target="_blank" class="social-icon facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-              <a href="https://twitter.com/your_twitter" target="_blank" class="social-icon twitter" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="mailto:josrp172@gmail.com" class="social-icon" aria-label="Email Joseph"><i class="fas fa-envelope"></i></a>
             </div>
           </div>
         </div>
 
         <div class="bento-card b-photo" data-aos="fade-up" data-aos-delay="60">
           <div class="profile-pic-wrapper">
-            <img src="/static/images/profile.png" class="profile-pic" alt="Joseph Rodriguez">
+            <img src="/static/images/profile.png" class="profile-pic" alt="Joseph Rodriguez" width="337" height="367" loading="lazy" decoding="async">
           </div>
           <div class="who">
             <b>Joseph Rodriguez</b>
@@ -332,15 +418,19 @@
           <h3><i class="fas fa-graduation-cap"></i> Education</h3>
           <table class="education-table">
             <tr>
-              <td rowspan="2" style="width:60px; text-align:center;">
-                <div class="school-logo-wrapper">
-                  <img src="/static/images/tip_c.png" alt="TIP Logo" class="school-logo">
-                </div>
-              </td>
-              <td><strong>Institute:</strong> Technological Institute of the Philippines</td>
+              <td style="width:60px; text-align:center;"><i class="fas fa-university" aria-hidden="true"></i></td>
+              <td><strong>MS Computer Science</strong><br>Ateneo de Manila University · 2025</td>
             </tr>
             <tr>
-              <td><strong>Degree:</strong> Bachelors, Computer Science (2014-2018)</td>
+              <td rowspan="2" style="width:60px; text-align:center;">
+                <div class="school-logo-wrapper">
+                  <img src="/static/images/tip_c.png" alt="TIP Logo" class="school-logo" width="182" height="182" loading="lazy" decoding="async">
+                </div>
+              </td>
+              <td><strong>BS Computer Science</strong><br>Technological Institute of the Philippines</td>
+            </tr>
+            <tr>
+              <td>2014–2018 · Honours with Distinction</td>
             </tr>
           </table>
         </div>
@@ -369,57 +459,42 @@
     <!-- 02 · Skills -->
     <section class="site-section">
       <div class="sec-head" data-aos="fade-up">
-        <div class="sec-ghost" aria-hidden="true">02</div>
-        <span class="sec-kicker"><span class="num">02</span> Skills</span>
+        <div class="sec-ghost" aria-hidden="true">03</div>
+        <span class="sec-kicker"><span class="num">03</span> Skills</span>
         <h2>A stack built for <span class="serif-accent">impact</span></h2>
-        <p class="sec-sub">Five core disciplines, honed across seven years of shipping data products people actually use.</p>
+        <p class="sec-sub">Five core disciplines, honed across 8+ years of shipping data products people actually use.</p>
       </div>
 
       <div class="progress-skills">
         <div class="progress-skill" data-aos="fade-up">
-          <img src="/static/images/tableau.jpg" alt="Tableau" class="skill-icon">
+          <img src="/static/images/tableau.jpg" alt="Tableau" class="skill-icon" width="200" height="200" loading="lazy" decoding="async">
           <p>Tableau</p>
-          <span class="skill-cat">Data Visualization</span>
-          <div class="progress-rating" data-level="5">
-            <div class="segment"></div><div class="segment"></div><div class="segment"></div><div class="segment"></div><div class="segment"></div>
-          </div>
-          <span class="rating-label">Expert</span>
+          <span class="skill-cat">Enterprise visualization</span>
+          <span class="skill-evidence">Tableau Server · Dashboard design · Report migration</span>
         </div>
         <div class="progress-skill" data-aos="fade-up" data-aos-delay="60">
-          <img src="/static/images/powerbi.jpg" alt="Power BI" class="skill-icon">
+          <img src="/static/images/powerbi.jpg" alt="Power BI" class="skill-icon" width="200" height="200" loading="lazy" decoding="async">
           <p>Power BI</p>
-          <span class="skill-cat">Reporting &amp; BI</span>
-          <div class="progress-rating" data-level="4">
-            <div class="segment"></div><div class="segment"></div><div class="segment"></div><div class="segment"></div><div class="segment"></div>
-          </div>
-          <span class="rating-label">Advanced</span>
+          <span class="skill-cat">Analytics &amp; reporting</span>
+          <span class="skill-evidence">Data modeling · Interactive reports · Deneb visuals</span>
         </div>
         <div class="progress-skill" data-aos="fade-up" data-aos-delay="120">
-          <img src="/static/images/sql.png" alt="SQL" class="skill-icon">
+          <img src="/static/images/sql.png" alt="SQL" class="skill-icon" width="128" height="128" loading="lazy" decoding="async">
           <p>SQL</p>
-          <span class="skill-cat">Databases</span>
-          <div class="progress-rating" data-level="4">
-            <div class="segment"></div><div class="segment"></div><div class="segment"></div><div class="segment"></div><div class="segment"></div>
-          </div>
-          <span class="rating-label">Advanced</span>
+          <span class="skill-cat">Data foundations</span>
+          <span class="skill-evidence">SQL views · Query optimization · ETL support</span>
         </div>
         <div class="progress-skill" data-aos="fade-up" data-aos-delay="180">
-          <img src="/static/images/uipath.jpg" alt="RPA" class="skill-icon">
+          <img src="/static/images/uipath.jpg" alt="RPA" class="skill-icon" width="200" height="200" loading="lazy" decoding="async">
           <p>RPA</p>
-          <span class="skill-cat">Automation</span>
-          <div class="progress-rating" data-level="3">
-            <div class="segment"></div><div class="segment"></div><div class="segment"></div><div class="segment"></div><div class="segment"></div>
-          </div>
-          <span class="rating-label">Intermediate</span>
+          <span class="skill-cat">Workflow automation</span>
+          <span class="skill-evidence">UiPath · Python · Operational workflows</span>
         </div>
         <div class="progress-skill" data-aos="fade-up" data-aos-delay="240">
-          <img src="/static/images/fullstack.png" alt="Full Stack" class="skill-icon">
+          <img src="/static/images/fullstack.png" alt="Full Stack" class="skill-icon" width="128" height="128" loading="lazy" decoding="async">
           <p>Full Stack</p>
-          <span class="skill-cat">Web Development</span>
-          <div class="progress-rating" data-level="3">
-            <div class="segment"></div><div class="segment"></div><div class="segment"></div><div class="segment"></div><div class="segment"></div>
-          </div>
-          <span class="rating-label">Intermediate</span>
+          <span class="skill-cat">Product engineering</span>
+          <span class="skill-evidence">REST APIs · Spring Boot · React · Flask</span>
         </div>
       </div>
     </section>
@@ -429,30 +504,40 @@
       <div class="exp-layout">
         <div class="exp-side" data-aos="fade-up">
           <div class="sec-head">
-            <div class="sec-ghost" aria-hidden="true">03</div>
-            <span class="sec-kicker"><span class="num">03</span> Experience</span>
-            <h2>Seven years of <span class="serif-accent">shipping</span></h2>
-            <p class="sec-sub">From programming competitions to enterprise BI — every role sharpened the same instinct: make data useful, fast.</p>
+            <div class="sec-ghost" aria-hidden="true">04</div>
+            <span class="sec-kicker"><span class="num">04</span> Experience</span>
+            <h2>Eight years of <span class="serif-accent">progression</span></h2>
+            <p class="sec-sub">From software engineering to BI consulting, team leadership, and enterprise healthcare analytics.</p>
           </div>
           <div class="exp-metrics">
-            <div class="exp-metric"><b class="grad-text">7+</b><span>Years</span></div>
+            <div class="exp-metric"><b class="grad-text">8+</b><span>Years</span></div>
             <div class="exp-metric"><b class="grad-text">6</b><span>Companies</span></div>
             <div class="exp-metric"><b class="grad-text">7</b><span>Roles</span></div>
           </div>
-          <span class="exp-hint"><i class="fas fa-hand-pointer"></i> Hover a role — expand for the full story</span>
+          <div class="career-path" aria-label="Career progression">
+            <span>Software Engineer</span>
+            <i class="fas fa-arrow-down" aria-hidden="true"></i>
+            <span>BI Developer</span>
+            <i class="fas fa-arrow-down" aria-hidden="true"></i>
+            <span>Consultant Team Lead</span>
+            <i class="fas fa-arrow-down" aria-hidden="true"></i>
+            <span class="current">Senior BI Engineer</span>
+          </div>
+          <span class="exp-hint"><i class="fas fa-hand-pointer"></i> Tap or hover a role — expand for the full story</span>
         </div>
 
         <div class="experience-list">
+          <div class="exp-progress-line" aria-hidden="true"></div>
 
           <div class="experience-item" data-aos="fade-up">
-            <div class="experience-company"><img src="/static/images/th.jpg" alt="TeamHealth"></div>
+            <div class="experience-company"><img src="/static/images/th.jpg" alt="TeamHealth" width="100" height="100" loading="lazy" decoding="async"></div>
             <div class="experience-details">
               <div class="experience-date">Jan 2024 - Present</div>
               <h3>Senior BI Engineer @ TeamHealth</h3>
-              <span>1 yr 2 mos</span>
-              <p>Migrating and optimizing reports using Tableau and Power BI. Developing interactive dashboards and PowerApps solutions that drive business insights.</p>
+              <span>Current role · Enterprise healthcare BI</span>
+              <p>Own enterprise BI delivery end to end — from data modeling and report modernization to stakeholder-ready dashboards and reporting automation.</p>
               <div class="experience-extra" style="display: none;">
-                <p>In this role, I lead a team through modernizing legacy systems and mentor junior analysts to boost technical skills.</p>
+                <p>Build and optimize Tableau and Power BI solutions, strengthen reporting foundations, and translate healthcare operations needs into dependable analytics products.</p>
               </div>
               <div class="toggle-extra-container">
                 <button class="toggle-extra" onclick="toggleExtra(this)">see more...</button>
@@ -467,7 +552,7 @@
 
           <!-- Grouped: multiple roles at NCS Group -->
           <div class="experience-item is-group" data-aos="fade-up">
-            <div class="experience-company"><img src="/static/images/ncs.jpg" alt="NCS Group"></div>
+            <div class="experience-company"><img src="/static/images/ncs.jpg" alt="NCS Group" width="100" height="100" loading="lazy" decoding="async"></div>
             <div class="experience-group-body">
               <div class="experience-group-header">
                 NCS Group
@@ -500,7 +585,7 @@
                   <span>1 yr 5 mos</span>
                   <p>Delivered robust BI solutions using Tableau and Power BI while engaging in requirement analysis and dashboard development.</p>
                   <div class="experience-extra" style="display: none;">
-                    <p>To be added</p>
+                    <p>Worked across the full data lifecycle, connecting source systems and models to stakeholder-ready visualizations and practical reporting decisions.</p>
                   </div>
                   <div class="toggle-extra-container">
                     <button class="toggle-extra" onclick="toggleExtra(this)">see more...</button>
@@ -518,14 +603,14 @@
           </div>
 
           <div class="experience-item" data-aos="fade-up">
-            <div class="experience-company"><img src="/static/images/unilab.jpg" alt="Unilab, Inc."></div>
+            <div class="experience-company"><img src="/static/images/unilab.jpg" alt="Unilab, Inc." width="100" height="100" loading="lazy" decoding="async"></div>
             <div class="experience-details">
               <div class="experience-date">May 2020 - Dec 2021</div>
               <h3>Business Intelligence Developer @ Unilab, Inc.</h3>
               <span>1 yr 8 mos</span>
               <p>Designed and implemented Tableau dashboards, automated SQL view creation, and supported day-to-day BI tasks.</p>
               <div class="experience-extra" style="display: none;">
-                <p>To be added</p>
+                <p>Managed Tableau Server reporting with SQL views as data sources and used Python to support data preparation and deployment workflows.</p>
               </div>
               <div class="toggle-extra-container">
                 <button class="toggle-extra" onclick="toggleExtra(this)">see more...</button>
@@ -539,7 +624,7 @@
           </div>
 
           <div class="experience-item" data-aos="fade-up">
-            <div class="experience-company"><img src="/static/images/ubiquity.jpg" alt="Ubiquity"></div>
+            <div class="experience-company"><img src="/static/images/ubiquity.jpg" alt="Ubiquity" width="100" height="100" loading="lazy" decoding="async"></div>
             <div class="experience-details">
               <div class="experience-date">Feb 2020 - May 2020</div>
               <h3>Full Stack Developer @ Ubiquity</h3>
@@ -564,14 +649,14 @@
           </div>
 
           <div class="experience-item" data-aos="fade-up">
-            <div class="experience-company"><img src="/static/images/globe.jpg" alt="Globe Telecom"></div>
+            <div class="experience-company"><img src="/static/images/globe.jpg" alt="Globe Telecom" width="100" height="100" loading="lazy" decoding="async"></div>
             <div class="experience-details">
               <div class="experience-date">Sep 2018 - Feb 2020</div>
               <h3>Software Engineer @ Globe Telecom</h3>
               <span>1 yr 6 mos</span>
               <p>Created interactive dashboards and developed various RPA solutions to streamline telecom operations.</p>
               <div class="experience-extra" style="display: none;">
-                <p>To be added</p>
+                <p>Automated file transfer, report distribution, email, browser, and terminal workflows while maintaining data-processing scripts across Oracle and PostgreSQL.</p>
               </div>
               <div class="toggle-extra-container">
                 <button class="toggle-extra" onclick="toggleExtra(this)">see more...</button>
@@ -614,87 +699,97 @@
   <!-- ===== 04 · PROJECTS ===== -->
   <section class="site-section" id="projects">
     <div class="projects-header sec-head" data-aos="fade-up">
-      <div class="sec-ghost" aria-hidden="true">04</div>
-      <span class="sec-kicker"><span class="num">04</span> Projects</span>
+      <div class="sec-ghost" aria-hidden="true">05</div>
+      <span class="sec-kicker"><span class="num">05</span> Projects</span>
       <h2>Selected <span class="serif-accent">work</span></h2>
       <p class="sec-sub">A curated slice of personal &amp; professional builds — open a case study, then continue into the interactive portfolio experiences below.</p>
+      <div class="project-room-status" aria-label="Portfolio project highlights">
+        <span><i class="fas fa-circle" aria-hidden="true"></i> Curated case studies</span>
+        <span><i class="fas fa-chart-line" aria-hidden="true"></i> Decision-ready BI</span>
+        <span><i class="fas fa-code" aria-hidden="true"></i> Live interactive builds</span>
+      </div>
     </div>
 
     <div id="project-filters" data-aos="fade-up">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="powerbi">Power BI</button>
-      <button class="filter-btn" data-filter="tableau">Tableau</button>
-      <button class="filter-btn" data-filter="other">Other</button>
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter-btn" data-filter="powerbi" aria-pressed="false">Power BI</button>
+      <button type="button" class="filter-btn" data-filter="tableau" aria-pressed="false">Tableau</button>
+      <button type="button" class="filter-btn" data-filter="other" aria-pressed="false">Visual Lab</button>
+      <span class="project-results" id="project-results" aria-live="polite">4 projects</span>
     </div>
 
     <div class="projects-grid">
-      <div class="project-card featured" data-category="powerbi" data-aos="fade-up"
-           data-title="SephAnimeList Power BI Report"
-           data-description="
-<div style='padding: 0 0.5rem; text-align: left;'>
-  <p style='margin: 1rem 0 0.5rem;'><strong>Overview</strong></p>
-  <p style='margin-bottom: 1.5rem;'>
-    Welcome to <strong>SephAnimeList</strong>, my personal anime tracking dashboard built using Power BI.
-    This project pulls data from <strong>MyAnimeList's API</strong> to track my anime watchlist, including what I've watched, what I'm currently watching, and what's planned.
-    It also highlights ratings, trends, and recommendations, all displayed in an interactive and visually engaging format.
-  </p>
-  <p style='margin: 1rem 0 0.5rem;'><strong>Features</strong></p>
-  <ul style='margin-left: 2em; margin-bottom: 1.5rem; list-style-type: disc;'>
-    <li><strong>2024-2025 Watchlist</strong> – Categorizes my anime into <strong>Watched</strong>, <strong>Currently Watching</strong>, and <strong>Planned to Watch</strong>.</li>
-    <li><strong>Anime Ratings</strong> – Displays average ratings for anime I've watched.</li>
-    <li><strong>Most Popular Anime</strong> – Shows the top trending anime based on MyAnimeList's popularity data.</li>
-    <li><strong>Recommendations</strong> – Provides anime suggestions based on genres and themes I enjoy.</li>
-    <li><strong>Deneb-Powered Visuals</strong> – Uses <strong>Deneb</strong> to create visually stunning charts and animations.</li>
-  </ul>
-  <p style='margin: 1rem 0 0.5rem;'><strong>Why Power BI &amp; Deneb?</strong></p>
-  <p style='margin-bottom: 1.5rem;'>
-    Power BI makes it easy to visualize and analyze my anime data in a structured way. <strong>Deneb</strong> enhances this further by allowing custom visuals
-    with smooth animations and unique aesthetics, making my dashboard more immersive than standard Power BI visuals.
-  </p>
-  <p style='margin: 1rem 0;'>
-    <strong>Check Out SephAnimeList:</strong> <a href='/projects-bi'>Click Here</a>
-  </p>
-</div>"
-           data-image="static/images/sephanimelist.png">
+      <div class="project-card featured" data-category="powerbi" data-aos="fade-up" role="button" tabindex="0"
+           data-title="SephAnimeList — Power BI + MyAnimeList API"
+           data-description="<div style='padding:.25rem;text-align:left'><p><strong>Challenge:</strong> Turn a personal watch history into a useful discovery and decision experience.</p><p><strong>Approach:</strong> Pull MyAnimeList API data into Power BI, model watch status and ratings, then use Deneb for visuals beyond the standard chart library.</p><p><strong>What it demonstrates:</strong> API integration, semantic thinking, custom visualization, recommendation design, and end-to-end BI product ownership.</p><p><a href='/projects-bi'>Open the interactive dashboard gallery</a></p></div>"
+           data-image="/static/images/sephanimelist.png">
         <div class="project-image-container">
-          <img src="/static/images/sephanimelist.png" alt="SephAnimeList">
+          <img src="/static/images/sephanimelist.png" alt="SephAnimeList Power BI dashboard" width="1292" height="396" loading="lazy" decoding="async">
           <div class="project-category powerbi">Power BI</div>
         </div>
         <div class="project-body">
-          <h3>SephAnimeList — A Power BI Anime Dashboard</h3>
-          <p>A personalized anime tracking dashboard powered by Power BI, pulling my watchlist from MyAnimeList's API. Features ratings, recommendations, and trends with custom Deneb visuals.</p>
-          <span class="project-cta">Open case study <i class="fas fa-arrow-right"></i></span>
+          <span class="project-label">Featured case study · Live report</span>
+          <h3>SephAnimeList — Data modeling meets personal discovery</h3>
+          <p>A complete BI product built from MyAnimeList API data: watch-status modeling, ratings, recommendations, trends, and custom Deneb visuals.</p>
+          <div class="project-proof-grid">
+            <span><b>Source</b> MyAnimeList API</span>
+            <span><b>Build</b> Power BI + Deneb</span>
+            <span><b>Proof</b> Interactive report</span>
+          </div>
+          <span class="project-cta">Read the case study <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
         </div>
       </div>
 
-      <div class="project-card is-soon" data-category="tableau" data-aos="fade-up"
-           data-title="New Tableau Project"
-           data-description="<p style='text-align:center; color:#51607a;'>A new Tableau data story is in the works — check back soon!</p>">
-        <div class="project-image-container">
-          <div class="project-soon">
-            <i class="fas fa-chart-line"></i>
-            <b>In the Works</b>
-            <small>Coming Soon</small>
-          </div>
+      <div class="project-card" data-category="powerbi" data-aos="fade-up" role="button" tabindex="0"
+           data-title="PH Flood Control Corruption Watch"
+           data-description="<div style='padding:.25rem;text-align:left'><p><strong>Purpose:</strong> Make public flood-control spending easier to investigate and understand.</p><p><strong>Build:</strong> Power BI with Deneb, HTML content, AI-assisted insight framing, and current-news context.</p><p><strong>What it demonstrates:</strong> Public-interest data storytelling, multi-source context, investigative information design, and advanced Power BI presentation.</p><p><a href='https://app.powerbi.com/reportEmbed?reportId=46d45b50-2b81-4f4e-8945-c8e468af7153&amp;autoAuth=true&amp;ctid=cd9358c3-d338-4e52-98ee-e11fa490760c' target='_blank' rel='noopener'>Open the live Power BI report</a></p></div>"
+           data-image="/static/images/bi-showcase-preview.png">
+        <div class="project-image-container project-preview-contain">
+          <img src="/static/images/bi-showcase-preview.png" alt="BI dashboard gallery featuring PH Flood Control Corruption Watch" width="1280" height="800" loading="lazy" decoding="async">
+          <div class="project-category powerbi">Power BI</div>
+        </div>
+        <div class="project-body">
+          <span class="project-label">Public-interest analytics · Live report</span>
+          <h3>PH Flood Control Corruption Watch</h3>
+          <p>An investigative dashboard connecting government spending, custom visuals, AI-assisted context, and current news.</p>
+          <div class="project-tags"><span>Deneb</span><span>AI</span><span>Live news</span></div>
+          <span class="project-cta">Explore the evidence <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+        </div>
+      </div>
+
+      <div class="project-card" data-category="tableau" data-aos="fade-up" data-aos-delay="60" role="button" tabindex="0"
+           data-title="Forrest Gump — A Tableau Data Story"
+           data-description="<div style='padding:.25rem;text-align:left'><p><strong>Purpose:</strong> Use a familiar story to demonstrate narrative analytics rather than a conventional dashboard.</p><p><strong>Approach:</strong> Connect running distance, life events, and box-office context in a guided Tableau story.</p><p><strong>What it demonstrates:</strong> Narrative structure, visual pacing, contextual annotation, and audience-first dashboard design.</p><p><a href='https://public.tableau.com/views/forrestgump/ForrestGrumpFinal' target='_blank' rel='noopener'>Open on Tableau Public</a></p></div>"
+           data-image="/static/images/tableau.jpg">
+        <div class="project-image-container project-logo-preview tableau-preview">
+          <img src="/static/images/tableau.jpg" alt="Tableau logo" width="200" height="200" loading="lazy" decoding="async">
           <div class="project-category tableau">Tableau</div>
+          <span class="project-preview-title">A narrative dashboard about distance, milestones, and the story between them.</span>
         </div>
-        <h3>New Tableau Project</h3>
-        <p>A fresh data-storytelling dashboard is currently being crafted.</p>
+        <div class="project-body">
+          <span class="project-label">Narrative analytics · Tableau Public</span>
+          <h3>Forrest Gump: A Data Story</h3>
+          <p>A guided visual story connecting running distance, box-office performance, and pivotal life events.</p>
+          <div class="project-tags"><span>Storytelling</span><span>Tableau</span><span>Public viz</span></div>
+          <span class="project-cta">Open the story <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+        </div>
       </div>
 
-      <div class="project-card is-soon" data-category="other" data-aos="fade-up" data-aos-delay="60"
-           data-title="New Project"
-           data-description="<p style='text-align:center; color:#51607a;'>Something new is brewing — stay tuned!</p>">
-        <div class="project-image-container">
-          <div class="project-soon">
-            <i class="fas fa-flask"></i>
-            <b>In the Lab</b>
-            <small>Coming Soon</small>
-          </div>
-          <div class="project-category other">Other</div>
+      <div class="project-card" data-category="other" data-aos="fade-up" data-aos-delay="120" role="button" tabindex="0"
+           data-title="Deneb Custom Visual Lab"
+           data-description="<div style='padding:.25rem;text-align:left'><p><strong>Purpose:</strong> Show the custom-visual engineering behind polished Power BI experiences.</p><p><strong>Build:</strong> A browser-based lab for exploring Deneb, Vega-Lite, and Vega examples with import and export workflows.</p><p><strong>What it demonstrates:</strong> Visualization grammar, reusable visual patterns, interaction design, and front-end product thinking.</p><p><a href='/deneb-lab'>Enter the live visual lab</a></p></div>"
+           data-image="/static/images/deneb-showcase-preview.png">
+        <div class="project-image-container project-preview-contain">
+          <img src="/static/images/deneb-showcase-preview.png" alt="Deneb custom visual lab" width="1265" height="791" loading="lazy" decoding="async">
+          <div class="project-category other">Deneb</div>
         </div>
-        <h3>New Project</h3>
-        <p>An experimental build is on the way — more details soon.</p>
+        <div class="project-body">
+          <span class="project-label">Visualization engineering · Live lab</span>
+          <h3>Deneb Custom Visual Lab</h3>
+          <p>An interactive workspace for exploring, importing, and exporting custom Vega and Vega-Lite visuals.</p>
+          <div class="project-tags"><span>Deneb</span><span>Vega-Lite</span><span>Visual systems</span></div>
+          <span class="project-cta">Enter the lab <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+        </div>
       </div>
     </div>
 
@@ -711,7 +806,7 @@
         <a class="resume-showcase-card" href="/projects-bi" data-aos="fade-up" data-cursor="Explore" aria-label="Explore the interactive BI dashboard gallery">
           <div class="resume-showcase-media resume-showcase-media-bi">
             <div class="resume-showcase-frame">
-              <img src="/static/images/bi-showcase-preview.png" alt="Preview of Joseph Rodriguez's interactive BI dashboard gallery" loading="lazy">
+              <img src="/static/images/bi-showcase-preview.png" alt="Preview of Joseph Rodriguez's interactive BI dashboard gallery" width="1280" height="800" loading="lazy" decoding="async">
             </div>
             <span class="resume-showcase-index" aria-hidden="true">01</span>
             <span class="resume-showcase-hint" aria-hidden="true"><i class="fas fa-mouse-pointer"></i><span class="pointer-copy">Move to explore</span><span class="touch-copy">Tap to open</span></span>
@@ -732,7 +827,7 @@
         <a class="resume-showcase-card" href="/deneb-lab" data-aos="fade-up" data-aos-delay="80" data-cursor="Explore" aria-label="Open the interactive Deneb custom visual lab">
           <div class="resume-showcase-media resume-showcase-media-deneb">
             <div class="resume-showcase-frame">
-              <img src="/static/images/deneb-showcase-preview.png" alt="Preview of Joseph Rodriguez's Deneb and Vega custom visual lab" loading="lazy">
+              <img src="/static/images/deneb-showcase-preview.png" alt="Preview of Joseph Rodriguez's Deneb and Vega custom visual lab" width="1265" height="791" loading="lazy" decoding="async">
             </div>
             <span class="resume-showcase-index" aria-hidden="true">02</span>
             <span class="resume-showcase-hint" aria-hidden="true"><i class="fas fa-mouse-pointer"></i><span class="pointer-copy">Move to explore</span><span class="touch-copy">Tap to open</span></span>
@@ -754,29 +849,29 @@
   </section>
 
   <!-- Project Modal -->
-  <div id="project-modal" class="modal">
+  <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
     <div class="modal-content">
-      <span class="modal-close" onclick="closeProjectModal()">&times;</span>
+      <button type="button" class="modal-close" onclick="closeProjectModal()" aria-label="Close project details">&times;</button>
       <img id="modal-image" src="" alt="Project Image">
       <h3 id="modal-title"></h3>
-      <p id="modal-description"></p>
+      <div id="modal-description"></div>
     </div>
   </div>
 
   <!-- ===== 05 · CONTACT ===== -->
   <section class="site-section" id="contact">
     <div class="sec-head" data-aos="fade-up">
-      <div class="sec-ghost" aria-hidden="true">05</div>
-      <span class="sec-kicker"><span class="num">05</span> Contact</span>
-      <h2>Let's build something <span class="serif-accent">beautiful</span></h2>
-      <p class="sec-sub">Have a question, a dataset, or a project in mind? Two ways to reach me — pick your favorite.</p>
+      <div class="sec-ghost" aria-hidden="true">06</div>
+      <span class="sec-kicker"><span class="num">06</span> Contact</span>
+      <h2>Let's turn data into <span class="serif-accent">decisions.</span></h2>
+      <p class="sec-sub">Hiring for senior BI, analytics engineering, or reporting automation? Start a conversation here.</p>
     </div>
 
     <div class="contact-grid">
       <div class="contact-card" data-aos="fade-up">
         <h3>Send a message</h3>
-        <p class="contact-intro">Old school works too. Drop me a line and I'll get back to you.</p>
-        <form class="contact-form">
+        <p class="contact-intro">Share the role, project, or data challenge. This form opens a ready-to-send email draft in your preferred mail app.</p>
+        <form class="contact-form" id="contact-form">
           <div>
             <label for="name">Name</label>
             <input type="text" id="name" name="name" placeholder="Your Name" required />
@@ -789,8 +884,9 @@
             <label for="message">Message</label>
             <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
           </div>
-          <button id="submit-btn" type="submit" class="shiny-gradient">Send Message</button>
+          <button id="submit-btn" type="submit" class="shiny-gradient"><i class="fas fa-envelope" aria-hidden="true"></i> Open email draft</button>
         </form>
+        <a class="contact-direct" href="mailto:josrp172@gmail.com"><i class="fas fa-at" aria-hidden="true"></i> Or email josrp172@gmail.com directly</a>
       </div>
 
       <div class="contact-card" data-aos="fade-up" data-aos-delay="80">
@@ -879,7 +975,7 @@
     <div class="chatbox-header">
       <div class="chatbox-title">
         <span class="chatbox-ava-wrap">
-          <img src="/static/images/profile.jpg" alt="" class="chatbox-ava">
+          <img src="/static/images/profile.jpg" alt="" class="chatbox-ava" width="450" height="450" loading="lazy" decoding="async">
           <span class="chatbox-presence" aria-hidden="true"><i></i></span>
         </span>
         <span>Joseph's AI Persona<small>Resume-aware · replies in seconds</small></span>
@@ -891,7 +987,7 @@
     </div>
     <div class="chatbox-body">
       <div class="chat-message bot-message">
-        <img src="/static/images/profile.jpg" alt="Bot Avatar" class="bot-avatar">
+        <img src="/static/images/profile.jpg" alt="Bot Avatar" class="bot-avatar" width="450" height="450" loading="lazy" decoding="async">
         <span>Hello! How can I help you today?</span>
       </div>
     </div>
@@ -932,11 +1028,10 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <span class="footer-mark">JR</span>
-        <p>Senior BI Engineer turning complex data into clear, beautiful decisions — dashboards, automation, and full-stack tools.</p>
+        <p>Senior BI Engineer building dependable analytics products—from data models and reporting automation to decision-ready dashboards.</p>
         <div class="social-icons">
           <a href="https://www.linkedin.com/in/joseph-ignacio-rodriguez-50379b134/" target="_blank" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          <a href="https://facebook.com/your_facebook" target="_blank" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="https://twitter.com/your_twitter" target="_blank" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="mailto:josrp172@gmail.com" class="social-icon" aria-label="Email Joseph"><i class="fas fa-envelope"></i></a>
         </div>
       </div>
 
@@ -960,6 +1055,7 @@
           <a href="/projects-bi">View BI projects</a>
           <a href="/deneb-lab">Deneb Lab</a>
           <a href="/news">News</a>
+          <a href="/resume.pdf" download><i class="fas fa-download"></i> Download Resume</a>
         </nav>
         <a href="#banner" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to top</a>
       </div>
@@ -984,13 +1080,45 @@
   </div>
 
   <!-- ===== SCRIPTS ===== -->
-  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-  <script src="/static/js/scripts.js"></script>
+  <!-- All deferred (matching the head scripts above) so they still run in this
+       same relative order, right before DOMContentLoaded, without blocking parsing. -->
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" defer></script>
+  <script src="/static/js/scripts.js" defer></script>
+  <script src="/static/js/premium-motion.js" defer></script>
   <script>
+    // Inline scripts ignore the `defer` attribute per spec, but this code depends on the
+    // deferred GSAP/Typed/AOS/marked <script src> tags above having already run. Wrapping in
+    // DOMContentLoaded (which only fires after all deferred scripts finish) keeps the order safe.
+    document.addEventListener('DOMContentLoaded', function () {
     if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
     const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const FINE = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    /* ---------- Cinematic page-exit transition before internal navigation ---------- */
+    function navigateWithTransition(href) {
+      const veil = document.getElementById('page-exit');
+      if (!veil || REDUCED) { window.location.href = href; return; }
+      veil.classList.add('is-active');
+      setTimeout(() => { window.location.href = href; }, 380);
+    }
+    (function () {
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        const a = e.target.closest('a[href]');
+        if (!a || a.hasAttribute('download') || a.target === '_blank') return;
+        const href = a.getAttribute('href');
+        if (!href || href.startsWith('#') || /^(mailto|tel):/i.test(href)) return;
+        let url;
+        try { url = new URL(href, window.location.href); } catch (_) { return; }
+        if (url.origin !== window.location.origin || url.pathname === window.location.pathname) return;
+        e.preventDefault();
+        navigateWithTransition(href);
+      });
+      window.addEventListener('pageshow', () => {
+        document.getElementById('page-exit')?.classList.remove('is-active');
+      });
+    })();
 
     /* ---------- Split hero name + veil name into characters ---------- */
     function splitChars(el) {
@@ -1089,24 +1217,41 @@
         }
       }
     }
-    new Typed('#typed-roles', {
-      strings: ['BI Developer', 'RPA Developer', 'Full Stack Developer', 'Data Storyteller'],
-      typeSpeed: 70,
-      backSpeed: 45,
-      backDelay: 1600,
-      startDelay: 500,
-      loop: true,
-      showCursor: true,
-      cursorChar: '|',
-      preStringTyped: function (pos) { setHeroScene(pos); }
-    });
+    window.setHeroScene = setHeroScene;
+    window.startHeroTyping = function () {
+      if (!window.Typed || window.jrTyped) return;
+      window.jrTyped = new Typed('#typed-roles', {
+        strings: ['BI Developer', 'RPA Developer', 'Full Stack Developer', 'Data Storyteller'],
+        typeSpeed: 70,
+        backSpeed: 45,
+        backDelay: 1600,
+        startDelay: 500,
+        loop: true,
+        showCursor: true,
+        cursorChar: '|',
+        preStringTyped: function (pos) { setHeroScene(pos); }
+      });
+    };
+    if (!REDUCED && document.documentElement.dataset.motion !== 'calm') {
+      window.startHeroTyping();
+    } else {
+      const role = document.getElementById('typed-roles');
+      if (role) role.textContent = 'Senior BI Engineer';
+      setHeroScene(0);
+    }
 
-    /* ---------- AOS ---------- */
-    AOS.init({ duration: 750, once: true, offset: 60, easing: 'ease-out-cubic' });
+    /* ---------- Unified reveal system owns entrances (premium-motion.js) ---------- */
+    document.querySelectorAll('[data-aos]').forEach((el) => el.removeAttribute('data-aos'));
 
     /* ---------- Count-up hero stats ---------- */
     (function () {
       const nums = document.querySelectorAll('.stat-num[data-count]');
+      if (REDUCED) {
+        nums.forEach((el) => {
+          el.textContent = (el.getAttribute('data-count') || '0') + (el.getAttribute('data-suffix') || '');
+        });
+        return;
+      }
       const animate = (el) => {
         const target = parseInt(el.getAttribute('data-count'), 10) || 0;
         const suffix = el.getAttribute('data-suffix') || '';
@@ -1129,15 +1274,19 @@
     })();
 
     /* ---------- Magnetic hero buttons ---------- */
-    document.querySelectorAll('.hero-cta .btn').forEach((btn) => {
+    if (FINE && !REDUCED && window.gsap) document.querySelectorAll('.hero-cta .btn').forEach((btn) => {
+      const moveX = gsap.quickTo(btn, 'x', { duration: .24, ease: 'power2.out' });
+      const moveY = gsap.quickTo(btn, 'y', { duration: .24, ease: 'power2.out' });
       btn.addEventListener('mousemove', (e) => {
         const r = btn.getBoundingClientRect();
         const dx = e.clientX - (r.left + r.width / 2);
         const dy = e.clientY - (r.top + r.height / 2);
-        gsap.to(btn, { x: dx * 0.25, y: dy * 0.35, duration: 0.3, ease: 'power2.out' });
+        moveX(dx * .16);
+        moveY(dy * .2);
       });
       btn.addEventListener('mouseleave', () => {
-        gsap.to(btn, { x: 0, y: 0, duration: 0.4, ease: 'elastic.out(1, 0.4)' });
+        moveX(0);
+        moveY(0);
       });
     });
 
@@ -1148,10 +1297,27 @@
       const update = () => {
         const h = document.documentElement;
         const max = h.scrollHeight - h.clientHeight;
-        bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+        bar.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`;
       };
       window.addEventListener('scroll', update, { passive: true });
       window.addEventListener('resize', update);
+      update();
+    })();
+
+    /* ---------- Scroll-responsive navigation ---------- */
+    (function () {
+      const nav = document.querySelector('.site-nav');
+      if (!nav) return;
+      let queued = false;
+      const update = () => {
+        nav.classList.toggle('is-scrolled', window.scrollY > 28);
+        queued = false;
+      };
+      window.addEventListener('scroll', () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(update);
+      }, { passive: true });
       update();
     })();
 
@@ -1160,41 +1326,32 @@
       const stage = document.getElementById('stage-3d');
       const banner = document.getElementById('banner');
       if (!stage || !banner || !FINE || REDUCED) return;
+      let rafId = 0;
+      let pointerX = 0;
+      let pointerY = 0;
       banner.addEventListener('pointermove', (e) => {
-        const r = banner.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        gsap.to(stage, { rotateY: px * 16, rotateX: -py * 12, duration: 0.5, ease: 'power2.out', transformPerspective: 1200 });
+        pointerX = e.clientX;
+        pointerY = e.clientY;
+        if (rafId) return;
+        rafId = requestAnimationFrame(() => {
+          const r = banner.getBoundingClientRect();
+          const px = (pointerX - r.left) / r.width - 0.5;
+          const py = (pointerY - r.top) / r.height - 0.5;
+          stage.style.setProperty('--stage-ry', `${(px * 7).toFixed(2)}deg`);
+          stage.style.setProperty('--stage-rx', `${(-py * 5).toFixed(2)}deg`);
+          rafId = 0;
+        });
       });
       banner.addEventListener('mouseleave', () => {
-        gsap.to(stage, { rotateY: 0, rotateX: 0, duration: 0.7, ease: 'power2.out' });
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+        stage.style.removeProperty('--stage-rx');
+        stage.style.removeProperty('--stage-ry');
       });
     })();
 
-    /* ---------- Cursor-follow spotlight + 3D tilt on cards ---------- */
+    /* ---------- Featured-project spotlight (card depth is centralized elsewhere) ---------- */
     (function () {
-      const wire = (sel, tilt, persp) => {
-        document.querySelectorAll(sel).forEach((card) => {
-          card.addEventListener('pointermove', (e) => {
-            const r = card.getBoundingClientRect();
-            const nx = (e.clientX - r.left) / r.width;
-            const ny = (e.clientY - r.top) / r.height;
-            card.style.setProperty('--mx', nx * 100 + '%');
-            card.style.setProperty('--my', ny * 100 + '%');
-            if (!FINE || REDUCED) return;
-            gsap.to(card, {
-              rotateY: (nx - 0.5) * tilt, rotateX: -(ny - 0.5) * tilt, y: -6,
-              duration: 0.3, ease: 'power2.out', transformPerspective: persp, transformOrigin: 'center'
-            });
-          });
-          card.addEventListener('mouseleave', () => {
-            if (FINE && !REDUCED) gsap.to(card, { rotateY: 0, rotateX: 0, y: 0, duration: 0.5, ease: 'power2.out' });
-          });
-        });
-      };
-      wire('.project-card:not(.featured)', 9, 900);
-      wire('.progress-skill', 6, 700);
-      // featured card: spotlight only (tilting a full-width card feels seasick)
       document.querySelectorAll('.project-card.featured').forEach((card) => {
         card.addEventListener('pointermove', (e) => {
           const r = card.getBoundingClientRect();
@@ -1308,6 +1465,18 @@
       });
     })();
 
+    /* ---------- Experience timeline: career-progress fill draws in as you scroll ---------- */
+    (function () {
+      const line = document.querySelector('.exp-progress-line');
+      const list = document.querySelector('.experience-list');
+      if (!line || !list) return;
+      if (REDUCED || !window.gsap || !window.ScrollTrigger) { line.style.transform = 'scaleY(1)'; return; }
+      gsap.to(line, {
+        scaleY: 1, ease: 'none',
+        scrollTrigger: { trigger: list, start: 'top 75%', end: 'bottom 65%', scrub: 0.6 }
+      });
+    })();
+
     /* ---------- Manila clock ---------- */
     (function () {
       const t = document.getElementById('ph-time');
@@ -1413,9 +1582,9 @@
         { group: 'Navigate', icon: 'fa-layer-group', label: 'Projects', hint: 'section', run: () => goto('#projects') },
         { group: 'Navigate', icon: 'fa-paper-plane', label: 'Contact', hint: 'section', run: () => goto('#contact') },
         { group: 'Do', icon: 'fa-comment-dots', label: 'Chat with my AI persona', hint: 'chat', run: () => { close(); if (window.toggleChat) toggleChat(); } },
-        { group: 'Do', icon: 'fa-gamepad', label: 'Play games', hint: '/games', run: () => { window.location.href = '/games'; } },
-        { group: 'Do', icon: 'fa-chart-bar', label: 'View BI projects', hint: '/projects-bi', run: () => { window.location.href = '/projects-bi'; } },
-        { group: 'Do', icon: 'fa-draw-polygon', label: 'Open Deneb Lab', hint: '/deneb-lab', run: () => { window.location.href = '/deneb-lab'; } },
+        { group: 'Do', icon: 'fa-gamepad', label: 'Play games', hint: '/games', run: () => navigateWithTransition('/games') },
+        { group: 'Do', icon: 'fa-chart-bar', label: 'View BI projects', hint: '/projects-bi', run: () => navigateWithTransition('/projects-bi') },
+        { group: 'Do', icon: 'fa-draw-polygon', label: 'Open Deneb Lab', hint: '/deneb-lab', run: () => navigateWithTransition('/deneb-lab') },
         { group: 'Do', icon: 'fa-arrow-up', label: 'Back to top', hint: 'scroll', run: () => goto('#banner') },
       ];
       let filtered = ACTIONS, active = 0;
@@ -1474,6 +1643,26 @@
       const navBtn = document.getElementById('nav-cmdk');
       if (navBtn) navBtn.addEventListener('click', open);
     })();
+
+    /* ---------- Mobile nav toggle ---------- */
+    (function () {
+      const toggle = document.getElementById('nav-toggle');
+      const menu = document.getElementById('nav-right');
+      if (!toggle || !menu) return;
+      const setOpen = (open) => {
+        menu.classList.toggle('is-open', open);
+        toggle.classList.toggle('is-active', open);
+        toggle.setAttribute('aria-expanded', String(open));
+      };
+      toggle.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
+      menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+      document.addEventListener('click', (e) => {
+        if (!menu.classList.contains('is-open')) return;
+        if (!menu.contains(e.target) && e.target !== toggle && !toggle.contains(e.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    })();
+    });
   </script>
 </body>
 </html>

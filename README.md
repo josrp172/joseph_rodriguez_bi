@@ -1,6 +1,6 @@
-# PM Delivery Hub
+# Joseph Rodriguez — Senior BI Engineer Portfolio
 
-## Joseph Rodriguez Portfolio
+A resume portfolio showcasing enterprise BI delivery, analytics engineering, reporting automation, custom data visualization, and full-stack work.
 
 ## AI persona configuration
 

@@ -2,6 +2,12 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "flask-app",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": ["app.py"],
+      "port": 5000
+    },
+    {
       "name": "preview-static",
       "runtimeExecutable": "python",
       "runtimeArgs": [".claude/preview_server.py"],
